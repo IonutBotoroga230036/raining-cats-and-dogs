@@ -34,6 +34,20 @@ weights from the top singular vectors of the gradient), so the function is uncha
 | `sweep.py` | Methods by seeds, skips finished runs |
 | `summarize.py` | Accuracy table, parameter cost, mask overlap across seeds, wiring heatmaps |
 | `calibrate.py` | Checks the noise levels before a sweep |
+| `notebooks/pipeline_walkthrough.ipynb` | The whole pipeline visualized, start to end, with every formula |
+
+## The walkthrough notebook
+
+```powershell
+pip install jupyterlab
+jupyter lab notebooks/pipeline_walkthrough.ipynb
+```
+
+It covers data and pairing, STFT and log-mel, the noise knob, encoder architecture and pretraining,
+the wiring space, the grow score (with a numerical check that autograd equals the outer-product
+formula), the bridge test, training with live wiring snapshots, the final wiring, knockout tests,
+and single-seed baselines. It shares encoder checkpoints with `run.py`. Set `SYNTHETIC = True`
+in the setup cell for an offline run.
 
 ## Setup
 
